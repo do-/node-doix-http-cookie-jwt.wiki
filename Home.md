@@ -5,7 +5,7 @@
 npm install doix-http-cookie-jwt
 ```
 # Usage
-After instantiating your [WebService](https://github.com/do-/node-doix-http/wiki/WebService) descendant:
+Upon instantiating your [WebService](https://github.com/do-/node-doix-http/wiki/WebService) descendant as `myWebService`:
 
 ```js
 const {CookieJWT} = require ('doix-http-cookie-jwt')
@@ -21,7 +21,7 @@ const sessionProvider = new CookieJWT ({
 // sessionProvider.getPrivateKey = async () => {...}
 // sessionProvider.getPublicKey  = async () => {...}
 
-sessionProvider.plugInto (WebService)
+sessionProvider.plugInto (myWebService)
 ```
 
 # Options
@@ -29,3 +29,4 @@ sessionProvider.plugInto (WebService)
 | ---- | -- | -- | -- | -- |
 | `name` | String | `'sid'` | name of the cookie |
 | `ttl` | int | 60 | time to live, in minutes | multiplied by 60, passed to the Redis [set](https://redis.io/commands/set/) command as the `EX` option
+| `claim` | Object | `{}` | the claim part of the JWT | the `sub` property is always overridden with the user info
