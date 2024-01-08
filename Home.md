@@ -32,3 +32,9 @@ sessionProvider.plugInto (myWebService)
 | `claim` | Object | `{}` | the claim part of the JWT | the `sub` property is always overridden with the user info
 | `sign` | Object | `{}` | options for [sign ()](https://github.com/auth0/node-jsonwebtoken#jwtsignpayload-secretorprivatekey-options-callback) | 
 | `verify` | Object | `{}` | options for [verify ()](https://github.com/auth0/node-jsonwebtoken#jwtverifytoken-secretorpublickey-options-callback) | 
+
+# Methods
+| Name | Description | Default implementation
+| ---- | -- | -- 
+| `getPrivateKey ()` | returns the private key for using with [sign ()](https://github.com/auth0/node-jsonwebtoken#jwtsignpayload-secretorprivatekey-options-callback) | `' '`
+| `getPublicKey ()` | returns the public key for using with [verify ()](https://github.com/auth0/node-jsonwebtoken#jwtverifytoken-secretorpublickey-options-callback) | `' '`
