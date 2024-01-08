@@ -30,3 +30,4 @@ sessionProvider.plugInto (myWebService)
 | `name` | String | `'sid'` | name of the cookie |
 | `ttl` | int | 60 | time to live, in minutes | multiplied by 60, passed to the Redis [set](https://redis.io/commands/set/) command as the `EX` option
 | `claim` | Object | `{}` | the claim part of the JWT | the `sub` property is always overridden with the user info
+| `sign` | Object | `{}` | options for [sign ()](https://github.com/auth0/node-jsonwebtoken#jwtsignpayload-secretorprivatekey-options-callback) | 
