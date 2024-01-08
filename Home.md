@@ -5,24 +5,23 @@
 npm install doix-http-cookie-jwt
 ```
 # Usage
-In your [WebService](https://github.com/do-/node-doix-http/wiki/WebService) descendant:
+After instantiating your [WebService](https://github.com/do-/node-doix-http/wiki/WebService) descendant:
 
 ```js
-const {WebService} = require ('doix-http')
 const {CookieJWT} = require ('doix-http-cookie-jwt')
 
-module.exports = class extends WebService {
-  constructor (app, o) {
-    super (/*...*/)
-    new CookieJWT ({
-//      name: 'sid',
-//      ttl: 60,
-//      claim: {},
-//      sign: {},
-//      verify: {},
-    }).plugInto (this)
-  }
-}
+const sessionProvider = new CookieJWT ({
+  //  name: 'sid',
+  //  ttl: 60,
+  //  claim: {},
+  //  sign: {},
+  //  verify: {},
+})
+
+// sessionProvider.getPrivateKey = async () => {...}
+// sessionProvider.getPublicKey  = async () => {...}
+
+sessionProvider.plugInto (WebService)
 ```
 
 # Options
